@@ -33,6 +33,7 @@ WetWorld is a pre-production project for a single-player RDR2 modification built
 - [Location & rail access](docs/10-location-and-rail-access.md)
 - [Entity spawn, streaming & ownership lifecycle](docs/11-entity-spawn-streaming-lifecycle.md)
 - [World sector validation plan](docs/12-world-sector-validation-plan.md)
+- [Rail service & visitor arrival flow](docs/13-rail-service-and-arrival-flow.md)
 
 ## Status vocabulary
 
@@ -78,7 +79,7 @@ See the documents in `docs/` for the evolving specification.
 - A WetWorld-owned logical clock is the preferred design direction; synchronization with RDR2's native clock remains unverified.
 - Global NPC shutdown, arbitrary custom interiors, autonomous drones and a destructive world reset are not accepted as baseline assumptions.
 - Passenger train arrival is a core requirement. The first design should use normal passenger service to an existing ticketed station; custom train creation and arbitrary stopping are deferred.
-- Emerald Station is the first location survey candidate; Riggs Station and Wallace Station are alternatives. No park location has been selected.
+- Emerald Station is the first location survey candidate; Riggs Station and Wallace Station are alternatives. Community gameplay footage documents a Riggs-to-Emerald journey, but exact-build passenger-stop reliability remains untested. No park location has been selected.
 - NativeDB references document candidate model streaming, ped creation, entity existence, mission-entity and deletion interfaces; reliable spawn/cleanup behavior remains untested.
 
 ## Latest technical findings (2026-12-22)
@@ -90,3 +91,4 @@ See the documents in `docs/` for the evolving specification.
 - LOS is a candidate perception signal only; it is not equivalent to human vision or complete sensory simulation.
 - Actor creation, ownership registration, handle validation and cleanup are specified as one idempotent lifecycle.
 - No in-game train, location, navmesh or spawn lifecycle test has been performed.
+- Rail arrival is specified around native passenger service; arrival detection, return travel and no-service recovery remain unverified.
