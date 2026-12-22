@@ -2,7 +2,7 @@
 
 **Document type:** Architecture and design decisions  
 **Status:** Active  
-**Version:** 0.2
+**Version:** 0.3
 
 This log records decisions that affect multiple documents or constrain future implementation. Proposed decisions may be revised when research provides better evidence.
 
@@ -117,3 +117,11 @@ This log records decisions that affect multiple documents or constrain future im
 - **Decision:** Model validation, streaming, creation, ownership registration, handle revalidation and cleanup must be specified as one idempotent actor lifecycle.
 - **Reason:** NativeDB references document candidate interfaces but do not prove reliable runtime behavior, handle persistence or cleanup semantics.
 - **Consequences:** No blind respawn, global deletion or cleanup based on one pool scan. First validation uses one disposable owned actor. See docs/11.
+
+
+## DEC-018 — Native passenger service is the baseline arrival mechanism
+
+- **Status:** Accepted as design direction; route reliability unverified
+- **Decision:** Use existing passenger train service for the visitor's arrival wherever possible. Do not make custom train creation, locomotive control, arbitrary stopping or forced disembarkation a baseline dependency.
+- **Evidence:** Public station maps, community train-service analysis and gameplay footage document candidate routes, including Riggs-to-Emerald travel. These sources do not replace exact-build in-game validation.
+- **Consequences:** Validate the actual passenger stop, boarding/exit, route, return journey and mission interruption behavior before selecting the park station. See docs/13.
