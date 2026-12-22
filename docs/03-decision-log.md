@@ -77,3 +77,25 @@ A decision should be revised only with:
 - **Decision:** Do not base the first playable scope on freezing, clearing tasks from or relocating all ambient NPCs.
 - **Reason:** Actor ownership and safe global control have not been established.
 - **Consequences:** Prefer a small population of explicitly WetWorld-owned hosts. See docs/04 and docs/06.
+
+
+## DEC-011 — Native execution context is authoritative
+
+- **Status:** Accepted as design constraint
+- **Decision:** Route game-native calls and entity-pool enumeration through the selected ScriptHook-supported script/native context. Do not assume arbitrary worker-thread safety.
+- **Evidence:** Public SDK header mirror documents script registration, scriptWait, native invocation and same-thread restriction for entity-pool enumeration.
+- **Consequences:** Keep native work bounded and use worker threads only for proven non-native tasks.
+
+## DEC-012 — Owned actor registry is mandatory
+
+- **Status:** Accepted
+- **Decision:** WetWorld-owned logical IDs and registry state are authoritative for mod-created actors; global entity scans are discovery snapshots only.
+- **Reason:** SDK pool APIs are documented, but community observations report intermittent incomplete town results.
+- **Consequences:** Revalidate handles and never perform destructive operations from a single global scan.
+
+## DEC-013 — First host routines must be short and authored
+
+- **Status:** Accepted
+- **Decision:** Start with a small number of WetWorld-owned hosts using short scenario anchors or validated local navigation routes.
+- **Reason:** Task wrappers exist, but task reliability, route completion and actor restoration have not been tested in the target build.
+- **Consequences:** Cross-map autonomous routines and ambient-NPC takeover are excluded from first playable scope.
