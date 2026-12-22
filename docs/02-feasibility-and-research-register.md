@@ -162,3 +162,24 @@ The next research pass should establish the exact target game build and the supp
 8. Only then specify host, security, capture and persistence behavior.
 
 No in-game test has been performed. E3/E4 remain unassigned.
+
+
+## 9. Native/runtime and actor research addendum — 2026-12-22
+
+| ID | Updated status | Evidence / design change | Next action |
+|---|---|---|---|
+| F-002 Entity enumeration | Partially documented; reliability unverified | SDK declares worldGetAllPeds/vehicles/objects; SDK comment restricts calls to native thread. Community report notes intermittent incomplete results in towns. | Verify on exact target build; owned registry is mandatory regardless |
+| F-003 NPC task interruption | Native wrappers documented; safety unverified | Community wrapper exposes clear-task calls. Existence does not establish safety for ambient/mission actors. | Restrict destructive task changes to OWNED actors and test restoration |
+| F-004 NPC routine scheduling | Plausible; task behavior unverified | Wrapper exposes navmesh, point-route, scenario and wait task families. | Validate one short routine in one sector |
+| F-005 NPC freeze/sleep | Global freeze rejected as baseline | Task clearing is not proof of full actor freeze or stable sleep state. | Prefer owned-host routine completion, idle scenario or controlled despawn |
+| F-007 Security perception | LOS query names documented; accuracy unverified | ENTITY NativeDB lists entity/coordinate LOS queries. | Test occlusion classes and sample cadence; use repeated observations |
+| F-019 Framework compatibility | SDK surface partially documented | Public SDK header mirror declares scheduler, native-call and pool APIs; exact installed SDK still unknown. | Pin exact RDR2 build and compare official SDK package |
+
+### New design constraints
+
+- Native calls and pool enumeration must remain on the supported script/native execution context unless the selected SDK explicitly documents otherwise.
+- Do not use global pool enumeration as the authoritative source of owned NPCs.
+- Every created host needs a project-owned logical ID and a revalidated transient game handle.
+- Never clear tasks on ambient, mission, player or unknown actors.
+- Treat LOS as one probabilistic/authored input; do not model it as complete vision/hearing.
+- No native has E3 evidence. All findings remain desk research until tested in the exact target build.
