@@ -2,7 +2,7 @@
 
 **Document type:** Technical research control  
 **Status:** Initial register — no in-game verification claimed  
-**Version:** 0.1
+**Version:** 0.2
 
 ## 1. Purpose
 
@@ -17,15 +17,19 @@ A feature may be:
 
 ## 2. Evidence levels
 
-| Level | Meaning | Acceptable evidence |
-|---|---|---|
-| E0 | Idea only | Design discussion |
-| E1 | Plausible | Documentation or credible community research |
-| E2 | Technically supported | Relevant native/framework behavior confirmed in reliable references |
-| E3 | Reproduced | Repeatable isolated test in the target game build |
-| E4 | Integrated | Tested with dependent systems and normal gameplay conditions |
+The original documents used a confidence-oriented E0–E4 scale. New research dossiers (docs/10 onward) separate status from evidence source class:
 
-A feature is not “verified in game” at E0, E1 or E2.
+| Class | Meaning |
+|---|---|
+| E0 | Official SDK/source or primary project documentation |
+| E1 | Community source, repository or reproducible community report |
+| E2 | NativeDB, wrapper or reverse-engineered interface reference |
+| E3 | Reproducible in-game test on the exact target build |
+| E4 | Tested in an integrated WetWorld prototype |
+
+Status is separately marked VERIFIED, LIKELY, UNKNOWN or BLOCKED. Older documents retain their historical E labels until a dedicated normalization pass; do not compare their numeric E labels mechanically with the source-class convention above.
+
+A feature is not verified in game at E0, E1 or E2.
 
 ## 3. Initial feasibility register
 
@@ -44,13 +48,17 @@ A feature is not “verified in game” at E0, E1 or E2.
 | F-011 | Timecycle transition | Unverified | Availability, naming, blending and conflicts with weather/timecycle | Inspect supported modifiers and test behavior |
 | F-012 | Interior access | Unverified | Door states, collision, streaming and inaccessible interiors | Build a location/interior compatibility inventory |
 | F-013 | Hub/apartment | Proposed | Suitable existing interior versus custom map/interior | Compare teleport staging, interior assets and streaming |
-| F-014 | Train/transport transition | Proposed | Physical vehicle sequence versus controlled loading transition | Research entity streaming and transition reliability |
+| F-014 | Train/transport transition | Updated: rail arrival required; control unverified | Passenger service availability, station choice, scripted train control and recovery | Use an existing passenger station; survey rail service and sector access |
 | F-015 | Player capture | Unverified | Forced animation, damage handling, death state and recovery | Research player control, ragdoll, fade and teleport safety |
 | F-016 | Penalties and account | Proposed | Persistence, save/load, duplicate events and reset handling | Define authoritative state and persistence options |
 | F-017 | Mission compatibility | Unverified | Conflicts with story scripts, cutscenes and mission actors | Define exclusion/suspension rules and test cases |
 | F-018 | Performance budget | Unverified | Entity counts, native call frequency, raycast cost and lighting cost | Establish measurement methodology and target hardware |
 | F-019 | Framework compatibility | Unverified | Exact ScriptHookRDR2/LML versions and interactions | Maintain version/build matrix and verify each dependency |
 | F-020 | Configuration and content data | Proposed | Reload behavior, validation and failure handling | Compare feasible data formats and parser constraints |
+| F-021 | Passenger train arrival | LIKELY | Passenger stations and Story Mode ticket service are documented; target save/build behavior not tested | Reproduce arrivals/exits at candidate stations |
+| F-022 | Custom mission train | UNKNOWN | Native signature is referenced; route joining, station stopping and lifecycle are unverified | Defer; isolated disposable-save experiment only after baseline |
+| F-023 | Ped model streaming and spawn lifecycle | LIKELY for interface references; UNKNOWN for reliability | Model availability, flags, collision, handle lifetime, ownership and deletion | Validate native signatures and one-actor lifecycle |
+| F-024 | Park sector selection | BLOCKED | No in-game survey of rail arrival, footprint, navmesh or mission conflicts | Survey Emerald, Riggs and Wallace stations |
 
 ## 4. Mandatory research record
 
@@ -88,6 +96,14 @@ Recorded coordinates alone do not guarantee safe movement. Terrain, traffic, col
 
 A morning reset must not indiscriminately erase or reposition unrelated game entities. It needs a defined ownership boundary and a recovery policy for player, host, security, vehicle and visit states.
 
+### 5.6 Train arrival
+
+The train is a mandatory part of the visitor journey. The safest baseline is normal passenger service to an existing passenger station, followed by a walk from the platform to the park entrance. A custom mission train, arbitrary track stop or new railway infrastructure is not a baseline dependency.
+
+### 5.7 Spawned actors
+
+A model being present in game data does not prove that it can be loaded, spawned at a location, kept alive through streaming or deleted safely. Spawn, registration, handle validation and cleanup must be treated as one lifecycle.
+
 ## 6. Research priorities
 
 **Priority 0 — foundational compatibility**
@@ -113,6 +129,12 @@ A morning reset must not indiscriminately erase or reposition unrelated game ent
 14. Performance profiling.
 15. Compatibility with common mods.
 16. Packaging, diagnostics and user configuration.
+
+**Priority 4 — location and arrival**
+17. Confirm passenger station service and train arrival.
+18. Survey station-to-park pedestrian route and sector footprint.
+19. Validate scenario anchors, navmesh, mission interference and streaming.
+20. Select one vertical-slice sector only after the acceptance gate in docs/12.
 
 ## 7. Current conclusion
 
@@ -144,7 +166,7 @@ The next research pass should establish the exact target game build and the supp
 | F-010 Custom lighting | Unverified | Begin with reversible presentation changes only |
 | F-012 Interior access | Unverified | Prefer existing accessible spaces; create location dossier |
 | F-013 Hub/apartment | Proposed alternatives required | Compare existing interior, menu-like hub and controlled transition |
-| F-014 Train/transport | Deferred | Prefer a fade/transition over a custom transport dependency |
+| F-014 Train/transport | Updated | Passenger train arrival is mandatory; custom train control remains deferred |
 | F-015 Player capture | High risk / unverified | Define safe-state guards, timeout and recoverable fallback |
 | F-016 Persistence | Unverified | Specify versioned visit ledger and idempotent outcomes |
 | F-017 Mission compatibility | Critical blocker | Protected-state detection and defer/resume policy required |
@@ -162,7 +184,6 @@ The next research pass should establish the exact target game build and the supp
 8. Only then specify host, security, capture and persistence behavior.
 
 No in-game test has been performed. E3/E4 remain unassigned.
-
 
 ## 9. Native/runtime and actor research addendum — 2026-12-22
 
@@ -183,3 +204,30 @@ No in-game test has been performed. E3/E4 remain unassigned.
 - Never clear tasks on ambient, mission, player or unknown actors.
 - Treat LOS as one probabilistic/authored input; do not model it as complete vision/hearing.
 - No native has E3 evidence. All findings remain desk research until tested in the exact target build.
+
+## 10. Rail arrival and actor lifecycle addendum — 2026-12-22
+
+### New research findings
+
+- Public Story Mode guides document seven passenger-ticket stations: Valentine, Emerald Station, Rhodes, Saint Denis, Annesburg, Riggs Station and Wallace Station. Other map markers/track stops must not be assumed to provide the same passenger service.
+- A NativeDB reference describes `VEHICLE::_CREATE_MISSION_TRAIN` with configuration, position, direction and conductor parameters. Related references include train speed/cruise speed and station-offset functions. These are candidate interfaces, not proof of arbitrary route control or reliable station stopping.
+- The first arrival design should use normal passenger service and an existing station. Custom train creation/control is deferred.
+- Emerald Station is the first sector survey candidate; Riggs and Wallace remain alternatives. No site is selected and no candidate has E3 evidence.
+- NativeDB entries exist for model validation, model requests/loading, ped creation, entity existence, mission-entity marking, ped deletion and model release. The complete spawn/streaming/cleanup lifecycle remains unverified.
+
+### New register items
+
+| ID | Status | Required next action |
+|---|---|---|
+| F-021 Passenger train arrival | LIKELY from public references; UNKNOWN in target save/build | Repeat arrival and exit at candidate stations |
+| F-022 Custom mission train | UNKNOWN / deferred | Do not depend on it; test only after baseline if required |
+| F-023 Ped spawn/streaming lifecycle | LIKELY for interface references; UNKNOWN for runtime reliability | Verify signatures and lifecycle with one disposable actor |
+| F-024 Sector selection | BLOCKED | Complete docs/12 field survey and acceptance gate |
+
+### Design consequences
+
+- Train arrival is now a core project requirement, not a deferred cinematic transport feature.
+- The station is the visitor arrival node; the park itself must have a contiguous, walkable footprint beyond the platform.
+- The baseline must not commandeer ambient trains or depend on arbitrary track stops.
+- Actor creation, registration, handle validation and cleanup are one lifecycle. No bulk deletion or blind respawn is permitted.
+- No in-game test has been performed; E3/E4 remain unassigned.
