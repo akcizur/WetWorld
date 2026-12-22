@@ -2,7 +2,7 @@
 
 **Document type:** Architecture and design decisions  
 **Status:** Active  
-**Version:** 0.1
+**Version:** 0.2
 
 This log records decisions that affect multiple documents or constrain future implementation. Proposed decisions may be revised when research provides better evidence.
 
@@ -48,15 +48,6 @@ This log records decisions that affect multiple documents or constrain future im
 - **Decision:** The released project should use original names, lore, dialogue, models, textures, music and audio rather than copying protected Westworld expression.
 - **Consequences:** The current working name and fictional corporation are provisional and require a later identity/IP review.
 
-## Change policy
-
-A decision should be revised only with:
-1. the reason for change;
-2. evidence or design issue motivating the change;
-3. affected documents and systems;
-4. migration or compatibility consequences;
-5. updated status and date.
-
 ## DEC-008 — Separate runtime and content-loading responsibilities
 
 - **Status:** Accepted as documentation architecture
@@ -67,7 +58,7 @@ A decision should be revised only with:
 ## DEC-009 — Logical simulation clock as preferred design
 
 - **Status:** Proposed
-- **Decision:** Use a WetWorld-owned logical clock as the authoritative source for park phases; treat native RDR2 clock synchronization as optional and unverified.
+- **Decision:** Use a WetWorld-owned logical clock as the authoritative source of park phases; treat native RDR2 clock synchronization as optional and unverified.
 - **Reason:** The 75-minute schedule can be calculated independently, while safe global game-clock control and mission interactions remain unproven.
 - **Consequences:** All systems consume one phase state; they must not implement independent midnight timers. See docs/07.
 
@@ -77,7 +68,6 @@ A decision should be revised only with:
 - **Decision:** Do not base the first playable scope on freezing, clearing tasks from or relocating all ambient NPCs.
 - **Reason:** Actor ownership and safe global control have not been established.
 - **Consequences:** Prefer a small population of explicitly WetWorld-owned hosts. See docs/04 and docs/06.
-
 
 ## DEC-011 — Native execution context is authoritative
 
@@ -99,3 +89,31 @@ A decision should be revised only with:
 - **Decision:** Start with a small number of WetWorld-owned hosts using short scenario anchors or validated local navigation routes.
 - **Reason:** Task wrappers exist, but task reliability, route completion and actor restoration have not been tested in the target build.
 - **Consequences:** Cross-map autonomous routines and ambient-NPC takeover are excluded from first playable scope.
+
+## DEC-014 — Passenger train arrival is a core requirement
+
+- **Status:** Accepted
+- **Decision:** The park visitor journey must include arrival by passenger train at an existing RDR2 station.
+- **Reason:** Train arrival is part of the intended world fantasy and the player-facing entry sequence.
+- **Consequences:** Location selection must be rail-first. The first implementation design should use normal passenger service and a station with documented ticketed service. Custom train creation, arbitrary track stops and ambient train commandeering are not baseline requirements. See docs/10 and docs/12.
+
+## DEC-015 — Station is the arrival node; park is a separate sector
+
+- **Status:** Accepted as design constraint
+- **Decision:** The station/platform is the arrival boundary. The park must occupy a contiguous, walkable sector beyond it, connected by an authored visitor route.
+- **Reason:** A station marker alone does not establish a viable park footprint, NPC routine space or night operations area.
+- **Consequences:** Survey platform-to-entrance traversal, service access, perimeter, navmesh, streaming and mission interference before selecting a location.
+
+## DEC-016 — Emerald Station is first survey candidate, not final location
+
+- **Status:** Proposed
+- **Decision:** Survey Emerald Station first, then compare Riggs Station and Wallace Station.
+- **Reason:** Desk research suggests Emerald Station offers a promising Heartlands context; no candidate has been measured or tested in-game.
+- **Consequences:** No final location decision or map editing until the acceptance criteria in docs/12 are passed.
+
+## DEC-017 — Actor spawn and cleanup are one lifecycle
+
+- **Status:** Accepted as design constraint
+- **Decision:** Model validation, streaming, creation, ownership registration, handle revalidation and cleanup must be specified as one idempotent actor lifecycle.
+- **Reason:** NativeDB references document candidate interfaces but do not prove reliable runtime behavior, handle persistence or cleanup semantics.
+- **Consequences:** No blind respawn, global deletion or cleanup based on one pool scan. First validation uses one disposable owned actor. See docs/11.
