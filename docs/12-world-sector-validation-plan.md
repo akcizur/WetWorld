@@ -168,7 +168,11 @@ Choose a location only when:
 
 If no candidate passes, revise the park footprint and station-to-park concept before considering custom train control.
 
-## 12. Current status
+## 12. Rail arrival specification
+
+See [docs/13-rail-service-and-arrival-flow.md](13-rail-service-and-arrival-flow.md) for the passenger-service baseline, station terminology, arrival trigger candidates, return journey and failure recovery requirements.
+
+## 13. Current status
 
 - Desk research shortlist exists.
 - Seven normal passenger stations are documented by public game guides.
