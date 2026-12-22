@@ -1,0 +1,121 @@
+# Feasibility & Research Register
+
+**Document type:** Technical research control  
+**Status:** Initial register — no in-game verification claimed  
+**Version:** 0.1
+
+## 1. Purpose
+
+This register prevents the design from treating assumptions as facts. Every major mechanic must be mapped to the behavior of RDR2, the available modding interfaces and the limitations of the target game build.
+
+A feature may be:
+- conceptually desirable but technically unknown;
+- technically possible but unreliable in real gameplay;
+- possible only with a different design;
+- dependent on custom assets or external tools;
+- unsuitable for the first release.
+
+## 2. Evidence levels
+
+| Level | Meaning | Acceptable evidence |
+|---|---|---|
+| E0 | Idea only | Design discussion |
+| E1 | Plausible | Documentation or credible community research |
+| E2 | Technically supported | Relevant native/framework behavior confirmed in reliable references |
+| E3 | Reproduced | Repeatable isolated test in the target game build |
+| E4 | Integrated | Tested with dependent systems and normal gameplay conditions |
+
+A feature is not “verified in game” at E0, E1 or E2.
+
+## 3. Initial feasibility register
+
+| ID | Topic | Current status | Main uncertainty | Required investigation |
+|---|---|---|---|---|
+| F-001 | Game clock control | Unverified | Interaction with missions, cutscenes, sleep and save/load | Research time natives and interruption behavior |
+| F-002 | Global or regional NPC identification | Unverified | Distinguishing ambient, mission, scripted and mod-created actors | Research entity pools, ownership/tagging and safe filtering |
+| F-003 | NPC task interruption | Unverified | Whether clearing tasks breaks ambient or mission behavior | Identify safe scope and restoration strategy |
+| F-004 | NPC routine scheduling | Proposed | Reliability of task assignment and location reconciliation | Research task natives, navigation and actor lifecycle |
+| F-005 | NPC freeze/sleep state | Unverified | Animation, physics, collision and persistence side effects | Compare task-based, animation-based and selective despawn approaches |
+| F-006 | Host servicing/relocation | Unverified | Carrying, vehicle attachment, interior access and animation availability | Research existing animations, entity attachment and fallback staging |
+| F-007 | Security perception | Unverified | LOS reliability, FOV, occlusion, lighting and acoustic inputs | Research shape tests, entity visibility and available world data |
+| F-008 | Security navigation | Unverified | Pedestrian/vehicle path reliability in selected sectors | Survey navmesh, tasks, obstacles and route alternatives |
+| F-009 | Custom drones | Unverified | Model, movement, collision, camera and lighting requirements | Assess entity/vehicle basis and custom asset requirements |
+| F-010 | Custom lighting | Unverified | Native light limits, visual quality and performance | Research lighting natives and asset-based alternatives |
+| F-011 | Timecycle transition | Unverified | Availability, naming, blending and conflicts with weather/timecycle | Inspect supported modifiers and test behavior |
+| F-012 | Interior access | Unverified | Door states, collision, streaming and inaccessible interiors | Build a location/interior compatibility inventory |
+| F-013 | Hub/apartment | Proposed | Suitable existing interior versus custom map/interior | Compare teleport staging, interior assets and streaming |
+| F-014 | Train/transport transition | Proposed | Physical vehicle sequence versus controlled loading transition | Research entity streaming and transition reliability |
+| F-015 | Player capture | Unverified | Forced animation, damage handling, death state and recovery | Research player control, ragdoll, fade and teleport safety |
+| F-016 | Penalties and account | Proposed | Persistence, save/load, duplicate events and reset handling | Define authoritative state and persistence options |
+| F-017 | Mission compatibility | Unverified | Conflicts with story scripts, cutscenes and mission actors | Define exclusion/suspension rules and test cases |
+| F-018 | Performance budget | Unverified | Entity counts, native call frequency, raycast cost and lighting cost | Establish measurement methodology and target hardware |
+| F-019 | Framework compatibility | Unverified | Exact ScriptHookRDR2/LML versions and interactions | Maintain version/build matrix and verify each dependency |
+| F-020 | Configuration and content data | Proposed | Reload behavior, validation and failure handling | Compare feasible data formats and parser constraints |
+
+## 4. Mandatory research record
+
+Every investigated item should eventually include:
+- question and reason for investigation;
+- exact game build and mod framework versions;
+- authoritative documentation or source reference;
+- known limitations and contradictory evidence;
+- test setup, if tested;
+- observed result;
+- confidence level;
+- design consequence;
+- fallback option;
+- related systems affected.
+
+## 5. High-risk assumptions from the initial concept
+
+### 5.1 Freezing every NPC within a radius
+
+A blanket operation may affect ambient actors, mission actors, scripted scenes, animals or entities owned by other systems. The design should prefer explicit host ownership and selective state transitions. If ownership cannot be established reliably, a safer visual or staging-based alternative must be considered.
+
+### 5.2 Exact midnight timing
+
+A precise wall-clock trigger is not sufficient. The system needs a simulation phase controller that can pause, defer, resume or recover when the base game enters a mission, cutscene, loading transition or other protected state.
+
+### 5.3 Security detection mathematics
+
+A formula is only a design model until its inputs can be obtained reliably. FOV, LOS, illumination and noise must each be tied to available game data or an explicitly designed approximation. Detection should use confidence and time accumulation rather than assume perfect sensing.
+
+### 5.4 Vehicle waypoint playback
+
+Recorded coordinates alone do not guarantee safe movement. Terrain, traffic, collisions, dynamic actors, streaming and vehicle physics can invalidate a route. Each route needs recovery behavior and a fallback that does not cause repeated teleporting or visible snapping.
+
+### 5.5 Global world reset
+
+A morning reset must not indiscriminately erase or reposition unrelated game entities. It needs a defined ownership boundary and a recovery policy for player, host, security, vehicle and visit states.
+
+## 6. Research priorities
+
+**Priority 0 — foundational compatibility**
+1. Supported RDR2 PC builds and current ScriptHookRDR2 compatibility.
+2. LML capabilities and asset-loading boundaries.
+3. Script execution model, native call constraints and safe tick behavior.
+4. Mission/cutscene detection and safe suspension strategy.
+
+**Priority 1 — core simulation**
+5. Clock control and phase transitions.
+6. Entity pools, actor identification and ownership.
+7. NPC tasks, animation and navigation.
+8. Player control, capture and recovery.
+
+**Priority 2 — stealth and world presentation**
+9. LOS/perception and acoustic approximation.
+10. Lighting/timecycle/audio controls.
+11. Interiors, doors, streaming and transitions.
+12. Vehicle and custom-entity feasibility.
+
+**Priority 3 — production readiness**
+13. Persistence and save/load recovery.
+14. Performance profiling.
+15. Compatibility with common mods.
+16. Packaging, diagnostics and user configuration.
+
+## 7. Current conclusion
+
+No major gameplay system is yet classified as E3 or E4. This is intentional: the project is in documentation and research phase, and no in-game test has been claimed.
+
+The next research pass should establish the exact target game build and the supported capabilities of the candidate modding frameworks before any detailed technical architecture is treated as final.
