@@ -2,7 +2,7 @@
 
 **Document type:** System architecture and risk matrix  
 **Status:** Proposed architecture with unresolved feasibility  
-**Version:** 0.1  
+**Version:** 0.2  
 **Research date:** 2026-12-22
 
 ## 1. Purpose
@@ -16,7 +16,7 @@ Status values:
 - **E3 / Reproduced:** isolated in-game test passed.
 - **E4 / Integrated:** dependent systems and normal gameplay tested.
 
-No row is E3 or E4.
+No row is E3 or E4. This document retains the historical confidence-oriented E labels; docs/10 onward use the source-class convention documented in docs/02.
 
 ## 2. System matrix
 
@@ -26,7 +26,7 @@ No row is E3 or E4.
 | HostAIManager | Hosts appear to follow routines and shut down | Ped selection, task assignment, navigation, actor lifecycle | E0 | Ambient/mission actor corruption | Small mod-owned host population; authored routine zones |
 | Host memory/anomalies | Repeated behavior and recognizable deviations | Stable host identity and persistent visit data | E0 | Identity changes after despawn/load | Memory attached to WetWorld host IDs, not transient ped handles |
 | SecurityManager | Search, detect, escalate and capture | Security ownership, LOS, navigation, player state | E0 | Unreliable perception and navigation | Authored detection zones, simple distance/facing rules, finite patrol routes |
-| InfrastructureManager | Entrances, service areas and transport | Existing geometry, doors, streaming and collision | E0/E1 | Inaccessible interiors and streaming failures | Existing open spaces, fixed staging points, fade transitions |
+| InfrastructureManager | Entrances, service areas and rail arrival | Existing station, passenger service, platform access, walkable sector, streaming and collision | E1/E2 references; runtime UNKNOWN | Passenger-service assumptions or sector geometry fail in target save/build | Use another ticketed station; redesign footprint before considering custom rail control |
 | HubApartmentManager | Hub, terminal, equipment and visit results | Safe transition, UI, persistence, inventory rules | E0 | Custom interior and save-state complexity | Menu-like hub or existing accessible interior |
 | DiegeticUIManager | Clock, warnings, notices and feedback | UI drawing/input and phase state | E1 | Input conflicts and readability | Minimal HUD prompts; no custom world props required |
 | Lighting/audio layer | Reveal the hidden facility at night | Timecycle, light/audio natives, banks and asset overrides | E0/E1 | Unsupported or globally intrusive effects | Few reversible visual cues; authored audio after validation |
@@ -99,11 +99,16 @@ Mission, cutscene, loading, death, ragdoll, menu and player-control transitions 
 | Capture fails | Cancel capture, preserve player control and resolve visit as interrupted |
 | Save/load mismatch | Reconcile from versioned visit record; avoid duplicate fines/entities |
 | Cleanup partially fails | Retry only tracked owned entities; record unresolved cleanup |
+| Train service unavailable | Suspend or abort arrival before the player is stranded; do not commandeer an ambient train as an automatic fallback |
+| Platform-to-park route blocked | Select another authored route or reject the sector; do not force teleportation |
+| Model stream timeout | Cancel the spawn request and preserve an unresolved diagnostic record |
+| Spawn outcome uncertain | Reconcile by logical spawn request before any retry |
 
 ## 6. Initial playable scope recommendation
 
 The first playable scope should avoid the most expensive assumptions:
-- one bounded park sector;
+- one bounded park sector attached to an existing passenger station;
+- arrival and departure through normal passenger rail service;
 - one visit lifecycle;
 - a small, mod-owned host population;
 - one or two deterministic host routines;
@@ -112,7 +117,7 @@ The first playable scope should avoid the most expensive assumptions:
 - a logical clock with few phase transitions;
 - a simple recovery/exit flow;
 - minimal HUD feedback;
-- no custom drones, modern cars, large custom map or global NPC reset.
+- no custom drones, modern cars, large custom map, custom train routing or global NPC reset.
 
 The goal is to validate the core illusion and night loop before adding spectacle.
 
@@ -126,12 +131,14 @@ Keep these optional until the core loop has E3 evidence:
 - complex acoustic propagation;
 - physically accurate light-based detection;
 - multi-sector continuous travel;
-- cinematic train or tube transport;
+- custom mission-train creation, arbitrary train stopping or custom rail infrastructure;
 - persistent personality simulation for arbitrary ambient NPCs.
+
+**Clarification:** train arrival itself is not deferred. It is a required part of the first visitor journey. What is deferred is custom train control.
 
 ## 8. Open decisions
 
-- Which single sector is the best low-risk vertical slice?
+- Which single rail-served sector passes the location acceptance gate?
 - Should the first version use only mod-owned hosts?
 - What minimum night objective makes the loop meaningful?
 - Which persistent data is essential, and what can be reconstructed?
