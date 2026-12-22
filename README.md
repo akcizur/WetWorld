@@ -30,6 +30,9 @@ WetWorld is a pre-production project for a single-player RDR2 modification built
 - [Simulation clock & operating schedule](docs/07-simulation-clock-and-schedule.md)
 - [Native API & ScriptHook runtime audit](docs/08-native-api-and-runtime-audit.md)
 - [NPC ownership, tasks & navigation](docs/09-npc-ownership-tasks-and-navigation.md)
+- [Location & rail access](docs/10-location-and-rail-access.md)
+- [Entity spawn, streaming & ownership lifecycle](docs/11-entity-spawn-streaming-lifecycle.md)
+- [World sector validation plan](docs/12-world-sector-validation-plan.md)
 
 ## Status vocabulary
 
@@ -38,6 +41,18 @@ WetWorld is a pre-production project for a single-player RDR2 modification built
 - **Unverified** — an assumption or technical claim requiring research.
 - **Blocked** — cannot proceed until a dependency or uncertainty is resolved.
 - **Rejected** — investigated and deliberately not selected.
+
+## Evidence convention
+
+New research dossiers (docs/10 onward) separate status from evidence class:
+
+- **E0** — official SDK/source or primary project documentation.
+- **E1** — community source, repository or reproducible community report.
+- **E2** — NativeDB, wrapper or reverse-engineered interface reference.
+- **E3** — reproducible in-game test on the exact target build.
+- **E4** — tested in an integrated WetWorld prototype.
+
+Older documents retain a historical confidence-oriented E0–E4 convention until a documentation normalization pass. Do not compare their numeric E labels mechanically with the new source-class convention.
 
 ## Working method
 
@@ -62,6 +77,9 @@ See the documents in `docs/` for the evolving specification.
 - The 75-minute day model has been recalculated; it implies 50 minutes public operation, 6 minutes 15 seconds closing and 18 minutes 45 seconds closed operation.
 - A WetWorld-owned logical clock is the preferred design direction; synchronization with RDR2's native clock remains unverified.
 - Global NPC shutdown, arbitrary custom interiors, autonomous drones and a destructive world reset are not accepted as baseline assumptions.
+- Passenger train arrival is a core requirement. The first design should use normal passenger service to an existing ticketed station; custom train creation and arbitrary stopping are deferred.
+- Emerald Station is the first location survey candidate; Riggs Station and Wallace Station are alternatives. No park location has been selected.
+- NativeDB references document candidate model streaming, ped creation, entity existence, mission-entity and deletion interfaces; reliable spawn/cleanup behavior remains untested.
 
 ## Latest technical findings (2026-12-22)
 
@@ -70,3 +88,5 @@ See the documents in `docs/` for the evolving specification.
 - NativeDB entries and ScriptHookRDR2DotNet wrappers establish research leads and wrapper usage, not guaranteed runtime behavior in the target build.
 - NPC routines are scoped to WetWorld-owned actors and short, validated routes. Ambient and mission actors remain excluded from destructive task operations.
 - LOS is a candidate perception signal only; it is not equivalent to human vision or complete sensory simulation.
+- Actor creation, ownership registration, handle validation and cleanup are specified as one idempotent lifecycle.
+- No in-game train, location, navmesh or spawn lifecycle test has been performed.
