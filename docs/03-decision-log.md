@@ -56,3 +56,24 @@ A decision should be revised only with:
 3. affected documents and systems;
 4. migration or compatibility consequences;
 5. updated status and date.
+
+## DEC-008 — Separate runtime and content-loading responsibilities
+
+- **Status:** Accepted as documentation architecture
+- **Decision:** Treat ScriptHookRDR2 as the candidate runtime/native interface and LML as the candidate content/file-loading layer. Do not assume one replaces the other.
+- **Evidence:** Official ScriptHook description and LML capability documentation, recorded in docs/04 and docs/05.
+- **Consequences:** Runtime behavior, content overrides and their compatibility tests must be specified separately.
+
+## DEC-009 — Logical simulation clock as preferred design
+
+- **Status:** Proposed
+- **Decision:** Use a WetWorld-owned logical clock as the authoritative source for park phases; treat native RDR2 clock synchronization as optional and unverified.
+- **Reason:** The 75-minute schedule can be calculated independently, while safe global game-clock control and mission interactions remain unproven.
+- **Consequences:** All systems consume one phase state; they must not implement independent midnight timers. See docs/07.
+
+## DEC-010 — No global NPC shutdown in baseline
+
+- **Status:** Accepted
+- **Decision:** Do not base the first playable scope on freezing, clearing tasks from or relocating all ambient NPCs.
+- **Reason:** Actor ownership and safe global control have not been established.
+- **Consequences:** Prefer a small population of explicitly WetWorld-owned hosts. See docs/04 and docs/06.
