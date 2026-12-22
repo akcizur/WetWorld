@@ -24,6 +24,10 @@ WetWorld is a pre-production project for a single-player RDR2 modification built
 - [World & simulation bible](docs/01-world-and-simulation-bible.md)
 - [Feasibility and research register](docs/02-feasibility-and-research-register.md)
 - [Decision log](docs/03-decision-log.md)
+- [RDR2 engine capability audit](docs/04-rdr2-engine-capability-audit.md)
+- [ScriptHookRDR2 & LML compatibility](docs/05-scripthook-lml-compatibility.md)
+- [Cross-system feasibility matrix](docs/06-system-feasibility-matrix.md)
+- [Simulation clock & operating schedule](docs/07-simulation-clock-and-schedule.md)
 
 ## Status vocabulary
 
@@ -48,3 +52,11 @@ A design is not considered implementation-ready merely because its intended beha
 - Treating a conceptual simulation or paper test as a successful in-game test.
 
 See the documents in `docs/` for the evolving specification.
+
+## Current research findings (2026-12-22)
+
+- ScriptHookRDR2 and Lenny's Mod Loader have distinct responsibilities: runtime native access versus game-file/content loading.
+- No gameplay feature has E3/E4 in-game verification yet.
+- The 75-minute day model has been recalculated; it implies 50 minutes public operation, 6 minutes 15 seconds closing and 18 minutes 45 seconds closed operation.
+- A WetWorld-owned logical clock is the preferred design direction; synchronization with RDR2's native clock remains unverified.
+- Global NPC shutdown, arbitrary custom interiors, autonomous drones and a destructive world reset are not accepted as baseline assumptions.
