@@ -2,7 +2,7 @@
 
 **Document type:** Location research and transport architecture  
 **Status:** Preliminary shortlist; no in-game survey or runtime test  
-**Version:** 0.1  
+**Version:** 0.2  
 **Research date:** 2026-12-22  
 **Scope:** RDR2 PC Story Mode, existing rail network preferred
 
@@ -20,24 +20,20 @@ No location is selected yet. None has E3 in-game validation. The shortlist is ba
 
 ## 2. Passenger service versus mapped rail stops
 
-Public guides identify seven stations where the player can buy passenger train tickets and travel between served stations:
+Public guides and community gameplay material identify multiple passenger-service stations, but source lists are not perfectly consistent. An interactive map lists eleven train-station markers and describes ticket purchase at a clerk; this is a map inventory, not proof that all eleven markers receive normal passenger trains. A community train guide distinguishes ordinary passenger stops from freight sidings, abandoned platforms and locations where trains do not normally stop. Gameplay footage documents a passenger journey from Riggs Station to Emerald Station.
 
-- Valentine
-- Emerald Station
-- Rhodes
-- Saint Denis
-- Annesburg
-- Riggs Station
-- Wallace Station
+The seven stations retained as the initial passenger-service research set are Valentine, Emerald Station, Rhodes, Saint Denis, Annesburg, Riggs Station and Wallace Station. Treat this as a candidate list, not a guaranteed service graph or timetable.
 
-Other map resources list additional railway markers or track-side stops, including Flatneck, Bacchus, Van Horn, Benedict Point, Armadillo and MacFarlane's Ranch. A marker or physical platform does not establish that the normal passenger ticket service stops there.
+Other map markers include Flatneck, Van Horn, Armadillo and Benedict Point. Their inclusion on a map must not be interpreted as proof of ordinary passenger service.
 
-**Design rule:** the first build must use a station with confirmed normal passenger service in Story Mode, unless later testing proves a custom stop is robust. Do not equate every railway marker with a passenger station.
+**Design rule:** the first build must use a station where a normal passenger train is repeatedly observed to stop in the exact target Story Mode build. A station name, ticket clerk, marker or single video is insufficient by itself.
 
 Sources:
-- PowerPyx passenger/train station list: https://www.powerpyx.com/red-dead-redemption-2-post-office-train-station-locations/
-- RDR2 Interactive Map train station list: https://rdr2interactivemap.com/train-station/
-- Community coordinate catalogue (use as a survey aid, not authoritative map geometry): https://github.com/Dimmies/redm-locations/blob/master/locations
+- RDR2 Interactive Map train station markers: https://rdr2interactivemap.com/train-station/
+- Community guide to train service versus sidings/stops: https://www.reddit.com/r/reddeadmysteries/comments/1qb6ntr/a_comprehensive_guide_to_trains_a_spiderdream/
+- Gameplay footage documenting Riggs-to-Emerald travel: https://www.youtube.com/watch?v=o5AdFW2nc
+- PowerPyx station guide: https://www.powerpyx.com/red-dead-redemption-2-post-office-train-station-locations/
+- Community coordinate catalogue (survey aid only): https://github.com/Dimmies/redm-locations/blob/master/locations
 
 ## 3. Candidate comparison
 
