@@ -28,6 +28,8 @@ WetWorld is a pre-production project for a single-player RDR2 modification built
 - [ScriptHookRDR2 & LML compatibility](docs/05-scripthook-lml-compatibility.md)
 - [Cross-system feasibility matrix](docs/06-system-feasibility-matrix.md)
 - [Simulation clock & operating schedule](docs/07-simulation-clock-and-schedule.md)
+- [Native API & ScriptHook runtime audit](docs/08-native-api-and-runtime-audit.md)
+- [NPC ownership, tasks & navigation](docs/09-npc-ownership-tasks-and-navigation.md)
 
 ## Status vocabulary
 
@@ -60,3 +62,11 @@ See the documents in `docs/` for the evolving specification.
 - The 75-minute day model has been recalculated; it implies 50 minutes public operation, 6 minutes 15 seconds closing and 18 minutes 45 seconds closed operation.
 - A WetWorld-owned logical clock is the preferred design direction; synchronization with RDR2's native clock remains unverified.
 - Global NPC shutdown, arbitrary custom interiors, autonomous drones and a destructive world reset are not accepted as baseline assumptions.
+
+## Latest technical findings (2026-12-22)
+
+- The public ScriptHook SDK header declares script registration, scriptWait, native invocation and entity-pool enumeration. It restricts pool enumeration to the same thread as native calls.
+- Entity-pool enumeration is treated as a snapshot, not an authoritative actor registry; community reports describe intermittent incomplete results in populated towns.
+- NativeDB entries and ScriptHookRDR2DotNet wrappers establish research leads and wrapper usage, not guaranteed runtime behavior in the target build.
+- NPC routines are scoped to WetWorld-owned actors and short, validated routes. Ambient and mission actors remain excluded from destructive task operations.
+- LOS is a candidate perception signal only; it is not equivalent to human vision or complete sensory simulation.
