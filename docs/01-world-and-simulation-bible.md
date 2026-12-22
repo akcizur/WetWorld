@@ -2,11 +2,13 @@
 
 **Document type:** Game design foundation  
 **Status:** Proposed baseline — open for iteration  
-**Version:** 0.1
+**Version:** 0.2
 
 ## 1. The world premise
 
 WetWorld presents selected regions of the RDR2 world as sectors of a managed Western simulation park. The public-facing environment is designed to feel like a living frontier settlement. Its inhabitants appear to have jobs, relationships, habits and local knowledge. Beneath that presentation is an operational layer responsible for routines, maintenance, access control and security.
+
+The visitor does not simply appear in the park. The journey begins on a passenger train, continues through an existing station and ends at a park entrance beyond the platform. This railway arrival establishes the park as a destination within the wider RDR2 world.
 
 The intended reveal is not simply “NPCs stop moving at night.” The player should gradually understand that the park is a coordinated system with operating hours, service procedures, restricted areas and consequences for unauthorized presence.
 
@@ -18,7 +20,8 @@ The public layer is the experience presented to the visitor:
 - hosts with recognizable social and occupational roles;
 - daily routines and ambient activity;
 - visitor-facing access rules and local events;
-- environmental storytelling and local knowledge.
+- environmental storytelling and local knowledge;
+- a railway station and arrival route that feel like a natural part of the park.
 
 The layer should use the existing world wherever possible. The design must account for the fact that RDR2 already runs its own population, ambient events, missions, animal behavior, weather, time and streaming systems.
 
@@ -29,15 +32,17 @@ The operational layer is revealed after closing:
 - security patrols and restricted access;
 - inspection of public buildings and service routes;
 - surveillance of streets and wilderness;
-- a separate hub for visitor administration.
+- a separate hub for visitor administration;
+- hidden service access that connects to the visitor sector without requiring global world manipulation.
 
 The operational layer must be designed as an overlay that coexists with the base game, not as an assumption that the entire world can be replaced or globally controlled.
 
 ## 3. Player role
 
-The player is a visitor who has access to the park under defined conditions. During public hours, the player is not expected to know the full operational truth. After closing, the player may become a trespasser if they remain in restricted areas.
+The player is a visitor who has access to the park under defined conditions. The player reaches the park by passenger train and enters through a controlled station-to-park route. During public hours, the player is not expected to know the full operational truth. After closing, the player may become a trespasser if they remain in restricted areas.
 
 The player experience should support:
+- arrival and departure by train;
 - exploration and observation;
 - conversations and low-risk interactions;
 - discovery of repeated routines;
@@ -73,7 +78,7 @@ The initial concept proposes a repeating operating cycle:
 | Closed operation | Hidden facility activity and stealth | Security, host lifecycle, restricted areas |
 | Morning restoration | Park is prepared for the next visitor period | Recovery, persistence, cleanup and state reconciliation |
 
-Exact clock times and real-time duration are intentionally not locked in this document. The original proposal contains timing values that need arithmetic and gameplay review before becoming requirements.
+Exact clock times and real-time duration are defined provisionally in docs/07. Native game-clock coupling remains unverified.
 
 ## 6. The closing reveal
 
@@ -131,21 +136,26 @@ Potential functions:
 
 The hub may be represented by an interior, a transition, a menu or a combination. The final choice depends on what can be implemented reliably in RDR2.
 
-## 10. World sectors
+## 10. World sectors and rail access
 
-The initial concept references Valentine, Strawberry, Blackwater, Saint Denis, Annesburg and wilderness regions. These are candidate sectors, not a promise that all will be supported in the first release.
+The park sector must be attached to an existing station with passenger service. The station is the arrival node; it is not automatically the park itself. A separate contiguous sector must provide:
+- a clear visitor route from platform to entrance;
+- a public-facing park area;
+- a separate service/operations area;
+- hidden night access;
+- host routine anchors;
+- security patrol routes;
+- safe fallback space;
+- a return path to the station.
 
-Each sector needs a separate dossier covering:
-- intended visitor fantasy and narrative role;
-- boundaries and access points;
-- candidate public spaces and interiors;
-- host population and routines;
-- security routes and coverage;
-- lighting and environmental conditions;
-- navigation hazards;
-- mission and ambient-system conflicts;
-- performance and streaming considerations;
-- fallback behavior when the player leaves the intended area.
+Initial survey candidates:
+1. **Emerald Station / Heartlands** — first survey candidate; open rural setting and potential contiguous footprint.
+2. **Riggs Station / Big Valley** — secondary candidate; more isolated scenic arrival.
+3. **Wallace Station / Big Valley** — secondary candidate; remote setting but potentially constrained terrain.
+
+These are not selected locations. The shortlist is based on desk research only. Passenger service, platform behavior, land footprint, collision, navmesh, scenario anchors, streaming and mission interference must be inspected in the exact target build.
+
+Other ticketed stations may be reconsidered if these candidates fail. Do not treat every map railway marker as a passenger-ticket station. See docs/10 and docs/12.
 
 ## 11. Narrative and intellectual-property direction
 
@@ -164,5 +174,6 @@ The working corporate name and all lore names remain provisional until a dedicat
 - What is the intended objective during the night: survive, investigate, collect evidence, reach a location or complete optional tasks?
 - How should the system behave during missions and scripted story content?
 - What state persists between visits and between save/load sessions?
+- Is the return journey always normal passenger service, or is a separate hub transfer acceptable when rail service is unavailable?
 
 These questions must be resolved before detailed implementation specifications are frozen.
