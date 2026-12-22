@@ -119,3 +119,46 @@ A morning reset must not indiscriminately erase or reposition unrelated game ent
 No major gameplay system is yet classified as E3 or E4. This is intentional: the project is in documentation and research phase, and no in-game test has been claimed.
 
 The next research pass should establish the exact target game build and the supported capabilities of the candidate modding frameworks before any detailed technical architecture is treated as final.
+
+## 8. Research addendum — 2026-12-22
+
+### Findings recorded
+
+- ScriptHookRDR2 is documented as the native-call interface for custom ASI plugins. The official page lists v1.0.1491.17 (2023-02-09) and supported patches 1.0.1207.58/1491.17 and above. This does not replace testing against the exact installed executable.
+- LML documents file replacement and selected data-file merge/manifest capabilities. Its own notes qualify data merging as parser-dependent and YMAP/YTYP support as experimental.
+- A separate ScriptHookRDR2 V2 listing exists; it must not be conflated with the official Alexander Blade distribution.
+- A native database is a discovery reference, not proof that a native is exposed or safe in the selected runtime.
+- The original 75-minute schedule has been recalculated in docs/07. Its arithmetic is coherent under the stated assumptions, but native game-clock control remains unverified.
+
+### Register status changes
+
+| ID | Updated status | Reason / next action |
+|---|---|---|
+| F-001 Game clock control | Unverified; logical clock preferred | Separate logical schedule from native clock; research interruption and synchronization |
+| F-002 NPC identification | High risk / unverified | Define owned, adopted, ambient, mission and unknown actor classes |
+| F-003 NPC task interruption | High risk / unverified | Limit first design to WetWorld-owned actors |
+| F-005 NPC freeze/sleep | Not accepted as global operation | Replace blanket freeze with owned-host lifecycle |
+| F-007 Security perception | Unverified | Treat LOS/light/noise as separate signals; test independently |
+| F-008 Security navigation | Unverified | Start with finite routes in one bounded sector |
+| F-009 Custom drones | Deferred | Replace in first scope with ground patrol/lookout actors |
+| F-010 Custom lighting | Unverified | Begin with reversible presentation changes only |
+| F-012 Interior access | Unverified | Prefer existing accessible spaces; create location dossier |
+| F-013 Hub/apartment | Proposed alternatives required | Compare existing interior, menu-like hub and controlled transition |
+| F-014 Train/transport | Deferred | Prefer a fade/transition over a custom transport dependency |
+| F-015 Player capture | High risk / unverified | Define safe-state guards, timeout and recoverable fallback |
+| F-016 Persistence | Unverified | Specify versioned visit ledger and idempotent outcomes |
+| F-017 Mission compatibility | Critical blocker | Protected-state detection and defer/resume policy required |
+| F-019 Framework compatibility | Partially documented; exact matrix unknown | Record exact executable, ScriptHook, SDK, ASI loader and LML versions |
+
+### Updated research order
+
+1. Record the exact target RDR2 executable build and distribution.
+2. Obtain and inspect the chosen ScriptHook SDK; establish callback/thread model.
+3. Compare official ScriptHook and V2 provenance/API before selecting one.
+4. Verify the current LML artifact and test only the intended file formats.
+5. Establish safe entity ownership and actor lifecycle.
+6. Establish mission/cutscene/loading protection.
+7. Validate logical clock independently of the native game clock.
+8. Only then specify host, security, capture and persistence behavior.
+
+No in-game test has been performed. E3/E4 remain unassigned.
