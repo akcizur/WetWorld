@@ -31,7 +31,7 @@ Other map markers include Flatneck, Van Horn, Armadillo and Benedict Point. Thei
 Sources:
 - RDR2 Interactive Map train station markers: https://rdr2interactivemap.com/train-station/
 - Community guide to train service versus sidings/stops: https://www.reddit.com/r/reddeadmysteries/comments/1qb6ntr/a_comprehensive_guide_to_trains_a_spiderdream/
-- Gameplay footage documenting Riggs-to-Emerald travel: https://www.youtube.com/watch?v=o5AdFW2nc
+- Gameplay footage documenting Riggs-to-Emerald travel: https://www.youtube.com/watch?v=o5Ad7FW2nc
 - PowerPyx station guide: https://www.powerpyx.com/red-dead-redemption-2-post-office-train-station-locations/
 - Community coordinate catalogue (survey aid only): https://github.com/Dimmies/redm-locations/blob/master/locations
 
